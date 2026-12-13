@@ -85,7 +85,7 @@ CREATE TABLE free_work (
 );
 CREATE INDEX idx_free_user ON free_work (user_id, created_at);
 
--- PRD のログ要件（project_created / confirm_url_copied / client_form_viewed など）
+-- 利用ログ（project_created / confirm_url_copied / client_form_viewed など）
 CREATE TABLE events (
 	id TEXT PRIMARY KEY,
 	user_id TEXT,

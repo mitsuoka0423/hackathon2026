@@ -15,7 +15,7 @@ beforeAll(async () => {
 	hinata = await login("hinata");
 });
 
-describe("初期データは調整.html の内容", () => {
+describe("初期データ", () => {
 	it("山田さん: 案件 A社/B社/C社、実績評価待ち B社、目標割れ A社、係数は標準値", async () => {
 		const st = await state(yamada);
 		expect(st.projects.map((p: any) => p.title).sort()).toEqual([...SEED_TITLES].sort());
@@ -40,7 +40,7 @@ describe("初期データは調整.html の内容", () => {
 		expect(st.user.sample.requirements.length).toBe(3);
 	});
 
-	it("AI が使えないとき、入力例の打診文なら調整.html の確認事項が出る", async () => {
+	it("AI が使えないとき、入力例の打診文なら入力例の確認事項が出る", async () => {
 		const sample = (await state(hinata)).user.sample;
 		const res = await call("/api/projects", {
 			cookie: hinata,

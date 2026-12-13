@@ -23,7 +23,7 @@ export const fmtDateTime = (iso: string | null | undefined): string => (iso ? ne
 
 export const daysLeft = (iso: string): number => Math.max(0, Math.ceil((Date.parse(iso) - Date.now()) / 86_400_000));
 
-/** 調整.html の copyTextFrom と同じ。クリップボード API が使えない環境では execCommand にフォールバック */
+/** クリップボードへコピーする。Clipboard API が使えない環境では execCommand にフォールバックする */
 export async function copyText(value: string): Promise<boolean> {
 	if (!value.trim()) return false;
 	if (navigator.clipboard?.writeText && window.isSecureContext) {

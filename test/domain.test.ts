@@ -3,7 +3,7 @@ import { calcRate, clampCoef, judge, templateDiagnosis } from "../src/shared/dom
 import { CAPABILITIES, effectiveGrant } from "../src/shared/muse.ts";
 
 describe("実質時給の計算", () => {
-	it("調整.html の初期値（見積10万円・25時間・係数1.5・修正4回・素材未定）で約1,481円になる", () => {
+	it("見積10万円・25時間・係数1.5・修正4回・素材未定で約1,481円になる", () => {
 		const r = calcRate({ price: 100000, hours: 25, revisions: 4, materialUndecided: true, coef: 1.5 });
 		expect(r.side).toBeCloseTo(37.5);
 		expect(r.buffer).toBeCloseTo(5);

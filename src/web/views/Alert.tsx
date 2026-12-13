@@ -45,7 +45,7 @@ export function Alert() {
 	const below = calc.rate < target;
 	const showNeg = v.level === "free" || below;
 
-	// アラートが出たことを PRD のログ要件どおり記録（同じ案件・同じ判定で連続して送らない）
+	// アラートが出たことを記録する（同じ案件・同じ判定では連続して送らない）
 	useEffect(() => {
 		if (!project || !showNeg) return;
 		const key = `${project.id}:${v.level}`;

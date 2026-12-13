@@ -1,5 +1,4 @@
-/* 調整.html（SUMMIT デザインシステム）のトークンだけを使った、追加画面のスタイル。
-   既存の見た目を変えず、ログイン・Muse連携・小さな補助表示だけを足す。 */
+/* SUMMIT デザインシステムのトークンだけを使った、ログイン・Muse連携・補助表示のスタイル。 */
 
 .boot{display:grid;place-items:center;min-height:100vh;color:var(--text-subtle);font-size:14px}
 

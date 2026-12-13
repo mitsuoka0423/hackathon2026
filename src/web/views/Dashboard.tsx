@@ -22,7 +22,7 @@ export function Dashboard() {
 	const breakEven = user.monthlyCost / user.targetHourly;
 	const incomeShare = Math.min(100, (user.monthlyIncome / user.monthlyCost) * 100);
 
-	// 次に対応すること（調整.html の todoList を、複数案件・Muse 承認に対応させたもの）
+	// 次に対応すること（案件の状態・目標割れ・無料対応・実績評価待ち・Muse の承認待ち）
 	const todos: Todo[] = [];
 	if (pendingApprovals > 0) {
 		todos.push({ icon: "smartphone", text: <>Muse からの承認依頼が <b>{pendingApprovals}件</b> あります。内容を確認して承認・却下してください。</>, label: "承認する", to: "muse" });

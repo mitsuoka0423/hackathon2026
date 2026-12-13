@@ -34,7 +34,7 @@
   --space-3:24px;
   --space-4:32px;
   --font:'IBM Plex Sans JP','Hiragino Kaku Gothic ProN','Hiragino Sans',sans-serif;
-  /* Old JS still uses these variable names. */
+  /* 別名（エイリアス） */
   --ink:var(--text);
   --mute:var(--text-subtle);
   --navy:#243B53;

@@ -3,7 +3,7 @@ import { api, ApiError } from "./api.ts";
 import { useStore } from "./store.tsx";
 import { Icon } from "./ui.tsx";
 
-/** 調整.html のデータ（初期データ）に戻す。テストのあとに、何度でもやり直せる。 */
+/** デモデータを初期状態に戻す。何度でも実行できる。 */
 export function ResetDialog({ onClose }: { onClose: () => void }) {
 	const { state, refresh, go, select, setChatProjectId, toast } = useStore();
 	const [scope, setScope] = useState<"me" | "all">("me");
@@ -45,7 +45,7 @@ export function ResetDialog({ onClose }: { onClose: () => void }) {
 				<h2 id="resetTitle">
 					<Icon name="restart_alt" /> デモデータを初期状態に戻す
 				</h2>
-				<p className="modal-lead">調整.html のデータ（ペルソナ・案件・合意ログ・無料対応・補正係数）を登録し直します。テスト中に作った案件・評価・無料対応の記録は、すべて消えます。</p>
+				<p className="modal-lead">初期データ（ペルソナ・案件・合意ログ・無料対応・補正係数）を登録し直します。テスト中に作った案件・評価・無料対応の記録は、すべて消えます。</p>
 
 				<fieldset className="modal-group">
 					<legend>戻す範囲</legend>

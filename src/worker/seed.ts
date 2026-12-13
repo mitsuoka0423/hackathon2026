@@ -1,4 +1,4 @@
-// デモ用の初期データ。調整.html に書かれていたペルソナ・入力例・案件・無料対応をそのまま登録する。
+// デモ用の初期データ（ペルソナ・入力例・案件・無料対応）。
 // 認証基盤は簡易なので、ログイン画面でこの中から選ぶ。
 // 初期データはここだけに定義し、初回登録も「初期状態に戻す」も同じ resetDemo() を通る。
 import type { ClientAnswers, ProjectType, SampleInquiry } from "../shared/domain.ts";
@@ -123,7 +123,7 @@ export const PERSONAS: PersonaSeed[] = [
 		monthlyIncome: 500000,
 		defaultType: "Web制作",
 		hasHistory: true,
-		// 調整.html の「月別 実質時給の推移」（棒の高さ 30/38/25/52/60/78 に対応。最新が ¥1,820）
+		// 月別 実質時給の推移（直近6か月。最新が ¥1,820）
 		rateHistory: [700, 890, 580, 1210, 1400, 1820],
 		sample: {
 			text: "LPを1枚お願いしたいです。予算は10万円くらいで、できれば来週中に。細かい内容は進めながら決めましょう！",
@@ -163,10 +163,10 @@ interface HistoricProject {
 	dueInDays?: number;
 }
 
-/** 山田さんの既存案件（調整.html の案件・合意ログ一覧、アクティビティ、実績評価待ちに出てくるもの） */
+/** 山田さんの既存案件 */
 const YAMADA_PROJECTS: HistoricProject[] = [
 	{
-		// 「LP制作（A社）の実質時給が目標を下回っています」
+		// 回答済み・実質時給が目標を下回る
 		title: "LP制作",
 		type: "Web制作",
 		company: "A社",
@@ -188,7 +188,7 @@ const YAMADA_PROJECTS: HistoricProject[] = [
 		},
 	},
 	{
-		// 「コーポレートサイト改修（B社）」¥420,000・回答済・納品予定日が過ぎた（実績評価待ち）
+		// 回答済み・納品予定日が過ぎた（実績評価待ち）
 		title: "コーポレートサイト改修",
 		type: "Web制作",
 		company: "B社",
@@ -208,7 +208,7 @@ const YAMADA_PROJECTS: HistoricProject[] = [
 		},
 	},
 	{
-		// 「ロゴデザイン（C社）」¥60,000・回答待ち（残5日）・時給は未算出
+		// 回答待ち（残5日）・時給は未算出
 		title: "ロゴデザイン",
 		type: "デザイン",
 		company: "C社",

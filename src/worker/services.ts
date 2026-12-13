@@ -279,7 +279,7 @@ export async function createProject(ctx: Ctx, raw: unknown): Promise<ProjectDTO>
 		price: input.price,
 		hours: input.baseHours,
 	});
-	// AI が使えず、入力例（調整.html の打診文）そのままのときは、調整.html に書かれた確認事項を使う
+	// AI が使えず、入力例の打診文そのままのときは、入力例に付けた確認事項を使う
 	if (diagnosis.source === "template") {
 		const sample = (await getUser(db, ctx.userId)).sample;
 		if (sample?.requirements?.length && sample.text.trim() === input.inquiryText.trim()) {
@@ -327,7 +327,7 @@ export async function createProject(ctx: Ctx, raw: unknown): Promise<ProjectDTO>
 	return loadProject(ctx, id);
 }
 
-/** 確認メールの送信。ハッカソン版は実送信せず、送信したことを合意ログに残す（調整.html のデモと同じ） */
+/** 確認メールの送信。実送信はせず、送信したことを合意ログに残す */
 export async function sendConfirmationMail(ctx: Ctx, id: string): Promise<ProjectDTO> {
 	const p = await loadProject(ctx, id);
 	if (p.status === "answered") throw new ServiceError("conflict", "すでにクライアントが回答済みです");
@@ -376,7 +376,7 @@ export function followupText(p: ProjectDTO, userName: string): string {
 	return followupMessage(p.company, p.url, userName);
 }
 
-/** 条件確認URLの有効期限を延長する（PRD 要件②: ユーザーによる延長可） */
+/** 条件確認URLの有効期限を延長する */
 export async function extendUrl(ctx: Ctx, id: string): Promise<ProjectDTO> {
 	const p = await loadProject(ctx, id);
 	if (p.status === "answered") throw new ServiceError("conflict", "回答済みのURLは延長できません");

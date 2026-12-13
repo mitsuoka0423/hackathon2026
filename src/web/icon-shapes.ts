@@ -1,4 +1,4 @@
-// 調整.html のアイコン（線画 1.8px）をそのまま移したもの。末尾は Muse 連携画面用に追加したもの。
+// アイコン（線画 1.8px）。
 export const ICON_SHAPES: Record<string, string> = {
  "menu": "<path d=\"M4 7h16M4 12h16M4 17h16\"/>",
  "menu_open": "<path d=\"M4 7h16M4 12h10M4 17h16M19 10l-3 2 3 2\"/>",

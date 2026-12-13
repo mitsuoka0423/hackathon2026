@@ -1,4 +1,4 @@
-// AI 営業事務（Workers AI）。LLM が失敗・遅延したら必ずテンプレートにフォールバックする（PRD: コンティンジェンシープラン）。
+// AI 営業事務（Workers AI）。LLM が失敗・遅延したら必ずテンプレートにフォールバックする。
 import { z } from "zod";
 import type { Diagnosis } from "../shared/domain.ts";
 import { INQUIRY_MAX_CHARS, templateDiagnosis } from "../shared/domain.ts";

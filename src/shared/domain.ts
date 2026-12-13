@@ -1,5 +1,5 @@
 // サーバー（Worker / MCP）とブラウザの両方で使う純粋なドメインロジック。
-// 調整.html の計算・判定・文面をそのまま TypeScript に移したもの。
+// 実質時給の計算、受注判断、文面テンプレートを含む。
 
 export const PROJECT_TYPES = [
 	"Web制作",
@@ -65,7 +65,7 @@ export interface ClientAnswers {
 	dueDate: string; // YYYY-MM-DD
 }
 
-/** 回答から時給計算に使う前提を取り出す（調整.html の submitClient と同じ規則） */
+/** 回答から時給計算に使う前提を取り出す（修正「2回まで」→2回、それ以外→4回。素材「未定」→素材未定） */
 export function answersToAssumptions(a: ClientAnswers | null): { revisions: number; materialUndecided: boolean } {
 	if (!a) return { revisions: 4, materialUndecided: true };
 	return { revisions: a.revisions === "2回まで" ? 2 : 4, materialUndecided: a.material === "未定" };
@@ -118,7 +118,7 @@ export interface VerdictContext {
 	chars?: number | null;
 }
 
-/** 受注判断。調整.html の verdict() と同じ分岐・同じ文面。 */
+/** 受注判断（無料対応／OK／条件調整／断る）と、判定に応じた交渉文面。 */
 export function judge(
 	input: RateInput,
 	target: number,
@@ -262,7 +262,7 @@ export function followupMessage(company: string, url: string, userName: string):
 	return `${company} ご担当者様\n\n先日お送りした確認シートはご覧いただけましたでしょうか。お見積もりをスムーズにご案内するため、2分ほどでご入力いただけますと幸いです。\nご不明な点があればお気軽にお知らせください。\n\n${url}\n\n${userName}`;
 }
 
-/** 合意ログ用の回答サマリ（調整.html の表示に合わせる） */
+/** 合意ログ用の回答サマリ */
 export function answersSummary(a: ClientAnswers): string {
 	return `納品物：${a.deliverable}／修正：${a.revisions}／素材：${a.material}／検収：${a.acceptance}／支払：${a.payment}／納期：${a.dueDate}`;
 }
@@ -338,7 +338,7 @@ export interface SampleInquiry {
 	chars?: number;
 	charRate?: number;
 	deliverable: string;
-	/** 調整.html の「商談で確認すること」。AI が使えないとき、この入力例と同じ文面ならこれを使う */
+	/** 「商談で確認すること」。AI が使えないとき、入力例と同じ文面ならこれを使う */
 	requirements?: Requirement[];
 }
 

@@ -254,7 +254,7 @@ api.post("/negotiation", async (c) => {
 // デモデータの初期化（人間だけが操作できる。Muse のツールには出さない）
 // ---------------------------------------------------------------------------
 
-/** 調整.html の初期データに戻す。scope=me はログイン中のペルソナだけ、all は4人すべて */
+/** 初期データに戻す。scope=me はログイン中のペルソナだけ、all は4人すべて */
 api.post("/demo/reset", async (c) => {
 	if (c.env.DEMO_MODE !== "true") throw new ServiceError("forbidden", "デモデータの初期化は無効です");
 	const body = z
