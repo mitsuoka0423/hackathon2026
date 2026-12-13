@@ -1,0 +1,165 @@
+/* 調整.html（SUMMIT デザインシステム）のトークンだけを使った、追加画面のスタイル。
+   既存の見た目を変えず、ログイン・Muse連携・小さな補助表示だけを足す。 */
+
+.boot{display:grid;place-items:center;min-height:100vh;color:var(--text-subtle);font-size:14px}
+
+/* ---- ログイン（デモ用ペルソナ選択） ---- */
+.login-page{display:grid;place-items:center;min-height:100vh;padding:24px;background:#F3F5F7}
+.login-card{width:100%;max-width:520px;padding:32px;border:1px solid #DCE2E7;border-radius:6px;background:#FFF}
+.login-logo{display:flex;align-items:center;gap:10px;margin-bottom:24px;font-size:18px;font-weight:700}
+.login-logo b{width:34px;height:34px;display:grid;place-items:center;border-radius:5px;background:var(--logo-bg);color:var(--logo-fg);font-size:12px}
+.login-title{margin:0 0 8px;font-size:20px;font-weight:600;line-height:1.4}
+.login-lead{margin:0 0 20px;font-size:13px;color:var(--text-subtle)}
+.login-list{display:grid;gap:10px}
+.login-persona{display:flex;align-items:center;gap:14px;width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:6px;background:#FFF;text-align:left;color:var(--text)}
+.login-persona:hover:not(:disabled){border-color:var(--blue);background:var(--blue-soft)}
+.login-persona:disabled{opacity:.6;cursor:wait}
+.login-persona .av{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--sidebar-bg);color:#FFF;font-weight:700;flex:none}
+.login-persona-text{display:flex;flex-direction:column;min-width:0}
+.login-persona-text b{font-size:14px}
+.login-persona-text small{color:var(--text-subtle);font-size:12px}
+.login-error{margin:14px 0 0;color:var(--red);font-size:13px}
+.login-note{margin:20px 0 0;padding-top:16px;border-top:1px solid var(--border);font-size:12px;color:var(--text-subtle);line-height:1.7}
+
+/* ---- サイドバーのログアウト ---- */
+.sidebar-logout{display:flex;align-items:center;gap:10px;margin:8px 12px 0;padding:9px 12px;border:0;border-radius:5px;background:transparent;color:var(--sidebar-bottom-ink);font:500 12px/1.4 var(--font);text-align:left}
+.sidebar-logout:hover{background:var(--sidebar-hover);color:#FFF}
+#userApp.sidebar-collapsed .sidebar-logout{justify-content:center;margin:8px 0 0;padding:9px 4px}
+#userApp.sidebar-collapsed .sidebar-logout .nav-label{display:none}
+@media(max-width:760px){#userApp.sidebar-collapsed .sidebar-logout .nav-label{display:initial}}
+
+/* ---- 小さな補助表示 ---- */
+.actor-tag{display:inline-flex;align-items:center;padding:0 7px;height:18px;margin-left:4px;border-radius:9px;background:#E8E3FA;color:#4B3A99;font-size:10.5px;font-weight:700;letter-spacing:.02em;vertical-align:middle}
+.diag-source{margin:10px 0 0;font-size:11.5px;color:var(--text-subtle)}
+.form-error{margin:12px 0 0;padding:9px 12px;border:1px solid #F0D1D4;border-radius:5px;background:var(--red-soft);color:var(--red);font-size:13px}
+.log-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sim-note{margin:0 0 16px;padding:10px 14px;border-radius:5px;background:var(--surface-subtle);color:var(--text-subtle);font-size:12.5px;line-height:1.7}
+.link-btn{padding:0;border:0;background:none;color:var(--blue);font:inherit;font-weight:600;text-decoration:underline}
+.btn.danger,.btn.ghost.danger{color:var(--red)}
+.btn.ghost.danger{border-color:#E6C3C7}
+.btn.ghost.danger:hover{background:var(--red-soft)}
+tr.row.is-current td{background:var(--blue-soft)}
+.trash{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.trash-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.review-picker{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.review-picker .btn.is-active{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-deep)}
+
+/* ---- Muse連携 ---- */
+#userApp #v-muse{display:flex;flex-direction:column;gap:20px;background:transparent;border:0;padding:0}
+.muse-card,.muse-status{padding:22px 24px;border:1px solid #DCE2E7;border-radius:2px;background:#FFF}
+.muse-card h2{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:16px}
+.muse-note{margin:0 0 14px;font-size:12.5px;color:var(--text-subtle);line-height:1.7}
+.muse-empty{padding:8px 0;font-size:13px;color:var(--text-subtle)}
+.muse-sub{margin:20px 0 6px;font-size:13px;color:var(--text-subtle)}
+.muse-count{display:inline-grid;place-items:center;min-width:22px;height:20px;padding:0 6px;border-radius:10px;background:var(--accent);color:#FFF;font-size:12px}
+
+.muse-status{display:flex;align-items:center;gap:18px;flex-wrap:wrap;border-left:4px solid var(--green);background:var(--green-soft)}
+.muse-status.is-paused{border-left-color:var(--amber);background:var(--amber-soft)}
+.muse-status-icon{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#FFF;color:var(--green);flex:none}
+.muse-status-icon .ms-icon{width:24px;height:24px}
+.muse-status.is-paused .muse-status-icon{color:var(--amber)}
+.muse-status-text{flex:1;min-width:220px}
+.muse-status-text h2{margin:0 0 4px;font-size:16px}
+.muse-status-text p{margin:0;font-size:12.5px;color:var(--text-subtle);line-height:1.7}
+
+.muse-approvals{border-color:#EDD7B5;background:var(--amber-soft)}
+.approval-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:14px 0;border-top:1px solid #EDD7B5}
+.approval-main{flex:1;min-width:220px}
+.approval-summary{font-size:14px;font-weight:600;line-height:1.6}
+.approval-main small{color:var(--text-subtle)}
+.approval-actions{display:flex;gap:8px}
+
+.cap-group{margin-top:18px}
+.cap-group-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px;padding:8px 0;border-bottom:2px solid var(--border)}
+.cap-group-head h3{margin:0;font-size:13.5px}
+.cap-group-head span{font-size:12px;color:var(--text-subtle)}
+.cap-danger .cap-group-head{border-bottom-color:#E6C3C7}
+.cap-danger .cap-group-head h3{color:var(--red)}
+.cap-row{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap;padding:14px 0;border-bottom:1px solid var(--border)}
+.cap-text{display:flex;flex-direction:column;gap:3px;flex:1;min-width:240px}
+.cap-text b{font-size:14px}
+.cap-text span{font-size:12.5px;color:var(--text-subtle);line-height:1.65}
+.cap-expiry{color:var(--amber);font-size:12px}
+.cap-expiry.is-expired{color:var(--red)}
+.cap-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:6px;overflow:hidden;background:#FFF}
+.seg-btn{min-height:36px;padding:6px 14px;border:0;border-right:1px solid var(--border);background:#FFF;color:var(--text-subtle);font:600 12.5px/1.4 var(--font);white-space:nowrap}
+.seg-btn:last-child{border-right:0}
+.seg-btn:hover:not(:disabled):not(.is-on){background:var(--surface-hover)}
+.seg-btn:disabled{color:#A5B1C0;background:var(--surface-subtle);cursor:not-allowed}
+.seg-btn.is-on.seg-off{background:#E4E9F0;color:var(--text)}
+.seg-btn.is-on.seg-ask{background:var(--amber-soft);color:var(--amber);box-shadow:inset 0 -3px 0 var(--amber)}
+.seg-btn.is-on.seg-allow{background:var(--green-soft);color:var(--green);box-shadow:inset 0 -3px 0 var(--green)}
+.cap-ttl{display:flex;align-items:center;gap:6px;margin:0;font-size:12px;font-weight:600;color:var(--text-subtle)}
+.cap-ttl select{width:auto;min-height:36px;padding:5px 28px 5px 10px;font-size:12.5px}
+
+.connect-steps{margin:8px 0 18px;padding-left:20px;font-size:13px;line-height:1.9;color:var(--text)}
+.connect-url{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0;padding:10px 14px;border:1px solid var(--border);border-radius:6px;background:var(--surface-subtle)}
+.connect-url>span{font-size:12px;font-weight:600;color:var(--text-subtle);white-space:nowrap}
+.connect-url code{flex:1;min-width:200px;overflow-wrap:anywhere;font-size:12.5px}
+.token-reveal{margin:14px 0;padding:14px 16px;border:1px solid #EDD7B5;border-radius:6px;background:var(--amber-soft);font-size:13px}
+.token-reveal .connect-url{background:#FFF}
+.token-issue{display:flex;gap:10px;margin:16px 0 8px}
+.token-issue input{flex:1}
+.token-list{margin:8px 0 0;padding:0;list-style:none}
+.token-list li{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--border);font-size:13px}
+.token-list li.is-revoked{opacity:.55}
+.token-name{display:flex;align-items:center;gap:8px;flex:1;min-width:200px}
+.token-list small{color:var(--text-subtle)}
+
+.audit-list{margin:0;padding:0;list-style:none}
+.audit-list li{display:grid;grid-template-columns:auto auto 1fr auto;align-items:center;gap:6px 10px;padding:9px 0;border-top:1px solid var(--border);font-size:13px}
+.audit-list code,.approval-main code,.token-name code,.connect-url code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#33445A}
+.audit-detail{min-width:0;overflow-wrap:anywhere;color:var(--text-subtle)}
+.audit-list small{color:var(--text-subtle);white-space:nowrap}
+@media(max-width:760px){
+  #userApp #v-muse{gap:14px}
+  .muse-card,.muse-status{padding:16px 14px}
+  .audit-list li{grid-template-columns:auto 1fr;grid-template-areas:"a b" "c c" "d d"}
+  .audit-list li>:nth-child(3){grid-area:c}
+  .audit-list li>:nth-child(4){grid-area:d}
+  .seg{width:100%}
+  .seg-btn{flex:1;padding:6px 8px;font-size:12px}
+  .cap-controls{width:100%}
+  .token-issue{flex-direction:column}
+}
+
+/* ---- デモデータの初期化ダイアログ ---- */
+.modal-backdrop{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:16px;background:rgba(16,31,46,.45)}
+.modal{width:100%;max-width:520px;max-height:calc(100vh - 32px);overflow:auto;padding:24px;border:1px solid #DCE2E7;border-radius:6px;background:#FFF;box-shadow:0 20px 50px rgba(10,25,48,.25)}
+.modal h2{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:17px}
+.modal-lead{margin:0 0 16px;font-size:13px;line-height:1.75;color:var(--text-subtle)}
+.modal-group{margin:0 0 14px;padding:0;border:0}
+.modal-group legend{margin:0 0 6px;padding:0;font-size:12.5px;font-weight:600;color:#33445A}
+.choice{display:flex;align-items:flex-start;gap:10px;margin:0 0 8px;padding:10px 12px;border:1px solid var(--border);border-radius:6px;font-weight:400;cursor:pointer}
+.choice:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.choice input{width:auto;min-height:0;margin:3px 0 0;flex:none}
+.choice>span{display:flex;flex-direction:column;gap:2px;font-size:13.5px;line-height:1.6}
+.choice small{font-size:12px;color:var(--text-subtle);line-height:1.65}
+.choice-check{margin-top:4px}
+.modal-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+
+/* ---- 承認画面（Muse からの直リンクの行き先） ---- */
+.login-notice{margin:0 0 16px;padding:10px 14px;border:1px solid #EDD7B5;border-radius:6px;background:var(--amber-soft);color:#5E471F;font-size:13px;line-height:1.7}
+.approval-page{display:grid;place-items:start center;min-height:100vh;padding:48px 16px;background:#F3F5F7}
+.approval-card{width:100%;max-width:560px;padding:28px;border:1px solid #DCE2E7;border-radius:6px;background:#FFF}
+.approval-logo{display:flex;align-items:center;gap:10px;margin-bottom:20px;font-size:15px;font-weight:700;color:var(--text-subtle)}
+.approval-logo b{width:30px;height:30px;display:grid;place-items:center;border-radius:5px;background:var(--logo-bg);color:var(--logo-fg);font-size:11px}
+.approval-card h1{margin:6px 0 8px;font-size:19px;line-height:1.55}
+.approval-status{display:flex;align-items:center;gap:10px}
+.approval-status small{color:var(--text-subtle)}
+.approval-lead{margin:0 0 14px;font-size:13.5px;line-height:1.75;color:var(--text-subtle)}
+.approval-cap{margin:0 0 14px;padding:10px 12px;border-radius:5px;background:var(--surface-subtle);font-size:12.5px;line-height:1.7}
+.approval-cap.risk-danger{background:var(--red-soft);color:var(--red)}
+.approval-args{margin:0 0 16px;font-size:13px}
+.approval-args summary{cursor:pointer;color:var(--blue);font-weight:600}
+.approval-args dl{margin:10px 0 0;padding:12px 14px;border:1px solid var(--border);border-radius:6px;background:var(--surface-subtle)}
+.approval-args dt{margin-top:8px;font-size:11.5px;color:var(--text-subtle)}
+.approval-args dd{margin:2px 0 0;overflow-wrap:anywhere;white-space:pre-wrap}
+.approval-args code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.approval-note{margin:0 0 14px;font-size:12px;color:var(--text-subtle)}
+.approval-buttons{display:flex;gap:10px}
+.approval-buttons .btn{flex:1}
+.approval-result{margin-top:4px}
+.approval-back{margin:22px 0 0;text-align:center;font-size:12.5px}
+.approval-back a{color:var(--blue);font-weight:600}

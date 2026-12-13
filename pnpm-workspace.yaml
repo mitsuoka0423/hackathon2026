@@ -1,0 +1,7 @@
+packages:
+  - "."
+
+# ビルドスクリプトの実行を許可する依存関係
+allowBuilds:
+  esbuild: true
+  workerd: true
